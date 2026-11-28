@@ -1,5 +1,4 @@
-C_personal_portfolio
-
+# C_personal_portfolio 
 Here I will place the various codes I've written through the years using C. 
 This means such codes may be widely different in content from each other, reflecting both my experiences and interests.
 

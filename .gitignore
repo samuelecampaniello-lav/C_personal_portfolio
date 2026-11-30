@@ -1,13 +1,13 @@
-# Compilazione
+# CompilazioneCompilation leftovers
 *.o
 *.d
 *.out
 
-# Eseguibili (senza estensione, per Linux/Mac)
+# Executables (without extension)
 main1
 
-# VS Code locale (le .vscode/ di configurazione le tieni, non questa)
+# VS Code local (you keep .vscode/ of configuration, not this one)
 .vscode/.browse.c_cpp.db*
 
-# macOS
+# for macOS
 .DS_Store

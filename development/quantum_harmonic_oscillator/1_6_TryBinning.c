@@ -23,7 +23,7 @@ int main ()
 {
     // Declare variables
     int N_thermalize = 2000, N_bins = 100000, distance = 4;
-    double* correlator = malloc(N/2*N_bins * sizeof(double));
+    double* correlator = malloc(HO_N/2*N_bins * sizeof(double));
     double y[N_bins];
     double gamma_0=0;
     char *filename = "1_6_Output.txt";
@@ -32,7 +32,7 @@ int main ()
     rlxd_init(1,3271);
 
     // Initialize the vector (cold)
-    for (int i=0; i<N; i++) { xx[i]=0; }
+    for (int i=0; i<HO_N; i++) { xx[i]=0; }
 
     // Thermalize the vector
     for (int i=0; i<N_thermalize; i++) { ho_xx_sweep(); }
@@ -41,7 +41,7 @@ int main ()
     ho_xx_binnedcorrelator(correlator, N_bins);
         
     // Pick the distance of interest
-    for (int i=0; i<N_bins; i++) { y[i]=correlator[distance + N/2*i]; }
+    for (int i=0; i<N_bins; i++) { y[i]=correlator[distance + HO_N/2*i]; }
     
     // Open the file for writing, stop if problems arise
     FILE *fp = fopen(filename, "w");

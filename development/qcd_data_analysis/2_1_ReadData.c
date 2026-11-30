@@ -2,8 +2,8 @@
 *
 * File 2_1_ReadData.c
 *
-* Fills a .txt file with the data inside a .ms.dat file, reads the name 
-* of those from the terminal
+* Fills a .txt file with the data inside a .ms.dat file (binary format), 
+* reads the name of those from the terminal
 * COPY THIS FILE DIRECTLY INTO THE MAIN DIRECTORY
 * TO COMPILE WRITE: gcc 2_1_ReadData.c -o READDATA
 * TO EXECUTE WRITE: ./READDATA <run_name>.dat <run_name>.txt

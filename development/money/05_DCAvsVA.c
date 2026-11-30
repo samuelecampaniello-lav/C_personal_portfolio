@@ -65,7 +65,6 @@ int main ()
     // Free mallocs
     destroy_investment(Portfolio1);
     destroy_investment(Portfolio2);
-    free(Sp500);
 
     exit(0);
 

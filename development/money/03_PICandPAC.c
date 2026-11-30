@@ -33,6 +33,9 @@ int main ()
     
     for(int i=0; i<N; i++) 
     {
+        // Clean the portfolio
+        clean_investment(Portfolio);
+        
         // Generate new market
         Sp500 = generate_market(years, growth_y, volatility_y);        
 
@@ -43,8 +46,7 @@ int main ()
         // Save the total
         TOT += Portfolio->tot/N;
 
-        // Clean the portfolio, free the market
-        clean_investment(Portfolio);
+        // Free the market
         free(Sp500);
     }
     INV= years*12*monthly+begin;
@@ -52,14 +54,13 @@ int main ()
     // Show results
     printf("Investimento combinato: %f \n", INV);
     printf("Risultante medio: %f \n", TOT);
-    printf("Crescita media annua: %f% \n", (pow(TOT/INV, 1.0/years)-1)*100.0 );
+    printf("Crescita media annua: %f %% \n", (pow(TOT/INV, 1.0/years)-1)*100.0 );
 
     // Print a data file for GNUPLOT
     printer(Portfolio->data,years*365, "Example_PICPAC.txt");
 
     // Free mallocs
     destroy_investment(Portfolio);
-    free(Sp500);
 
     exit(0);
 

@@ -28,7 +28,7 @@ double factorial(int n)
     if (n==0 || n==1){ return 1; }
     else 
     {
-        int F=1;
+        double F=1;
         for (int i=2; i<=n; i++) { F*=i; }
         return F;
     }

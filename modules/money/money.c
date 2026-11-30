@@ -24,12 +24,16 @@
 // Generates random double numbers with given mean and standard deviation
 double next_gauss(double mean, double stdv)
 {
-   double ud[2];
+   double ud[2], chk[1];
    double x1,x2,rho,y1,y2;  
-    
+   int xchk;
+      
       ranlxd(ud,2);
       x1=ud[0];
       x2=ud[1];
+    
+      ranlxd(chk,1);
+      xchk= (int)chk[0];
 
       rho=-2*log(1.0-x1);
       rho=sqrt(rho);
@@ -37,7 +41,7 @@ double next_gauss(double mean, double stdv)
       y1=rho*sin(x2);
       y2=rho*cos(x2);
       
-      if (rand()%2==1)
+      if (xchk%2==1)
       { return mean+y1*stdv; }
       else
       { return mean+y2*stdv; }
@@ -145,7 +149,7 @@ double next_day_blackscholes(double today, double growth_y, double volatility_y)
 double* generate_market_blackscholes (int years, double growth, double volatility)
 {
     int days = years*365;
-    double* stock = (double*)malloc(days*sizeof(double));
+    double* stock = (double*)malloc((days+1)*sizeof(double));
     stock[0]=1.0;   
     for (int i=1; i<=days; i++)
     {

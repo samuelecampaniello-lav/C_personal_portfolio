@@ -11,3 +11,5 @@ main             Collection of main programs. I usually keep it empty and copy
                  the needed lines of code from finished programs in development/
 
 modules          Source code of all modules (and therefore my functions)
+
+data             Place for data of any type, if needed by programs

@@ -34,10 +34,10 @@ int main ()
     for (int i=0; i<D; i++) { W->data[i]=1.0; }
 
     // Calculate distance    
-    vector* Z = vector_scale1(L, vector_diff1(V,W));
+    vector* Z = vector_scale1(L, vecvec_diff1(V,W));
 
     // Print norm of distance
-    printf("Diagonal of a %d-dimensional cube: %f \n", D, pow(vector_scalprod(Z,Z),0.5) );
+    printf("Diagonal of a %d-dimensional cube: %f \n", D, pow(vecvec_scalprod(Z,Z),0.5) );
 
     // Free memory
     vector_free(V);

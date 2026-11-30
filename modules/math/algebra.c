@@ -251,7 +251,7 @@ void matrix_write(matrix* M, int R, int C, double value)
 // Read a value in a matrix given the position (0 to R-1 and 0 to C-1)
 double matrix_read(matrix* M, int R, int C)
 {
-    if (R>M->rows || C>M->columns)
+    if (R>=M->rows || C>=M->columns)
     { 
         printf("Error: matrix reading out of bounds \n");
         exit(1); 
@@ -386,6 +386,7 @@ void matrix_scale2(double k, matrix* A, matrix* B)
 
 
 // Transposes a matrix in itself
+// BUG?
 void matrix_transp (matrix* M)
 {
     matrix* MT = matrix_init(M->columns, M->rows);
@@ -516,7 +517,7 @@ double matrix_det(matrix* M)
             // Sum contributions
             if (i%2) { D-= M->data[i]*matrix_det(N); }
             else { D+= M->data[i]*matrix_det(N); }
-            free(N);
+            matrix_free(N);
         }
     }
 
@@ -542,6 +543,7 @@ double matrix_tr (matrix* M)
 
 
 // Matrix-vector product for column vectors in new variable
+// BUG?
 vector* matvec_prod1(matrix* M, vector* V) 
 {
     if (V->length != M->columns) 
@@ -568,6 +570,7 @@ vector* matvec_prod1(matrix* M, vector* V)
 
 
 // Matrix-vector product for column vectors in already initialized variable
+// BUG?
 void matvec_prod2(matrix* M, vector* V, vector* W) 
 {
     if (V->length != M->columns || W->length != M->rows) 
@@ -726,11 +729,12 @@ vecset* vecset_canonic (int N)
     matrix* ID = matrix_id(N);
     vecset* VS = vecset_init(N,N);
     for(int i=0; i<N; i++) { VS->element[i]=matrix_col1(ID,i); }
-    matrix_free(ID);
+    matrix_free(ID); vecset_free(VS);
     return VS;
 }
 
-
+// INCOMPLETE
+/*
 void vecset_makeort (vecset* VS)
 {
     vector* RAM = vector_init(VS->length);    
@@ -747,7 +751,7 @@ void vecset_makeort (vecset* VS)
         }
     }
 }
-
+*/
 
 
 

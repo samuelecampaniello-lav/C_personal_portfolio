@@ -25,7 +25,10 @@
 #include "random.h"
 #include "global.h"
 #include "types.h"
+#include "harmonic_oscillator.h"
 
+/* TO CORRECTLY ACCESS THE DATA, YOU NEED TO BE IN THE MAIN FOLDER 
+AND CORRECTLY SET THE PATH TO THE DATA FOLDER */
 
 // Given a number, calculates the susceptibility at ratio*t_0
 void susceptibility (char name[], double ratio, double results[])
@@ -37,8 +40,8 @@ void susceptibility (char name[], double ratio, double results[])
     FILE* F1;
     results[0]=0.0; results[1]=0.0;
     
-    // Open to count the datas
-    snprintf(fin, sizeof(fin), "../QCD/analysis/%s.txt", name);
+    // Open to count the datas in the .txt format
+    snprintf(fin, sizeof(fin), "../data/qcd/%s.txt", name);
     F1=fopen(fin, "r");
     if (F1 == NULL) { printf("Error opening the file %s", fin); return; }
     

@@ -2,7 +2,7 @@
 *
 * File types.h
 *
-* Type definitions and macros for complex numbers
+* Type definitions and macros for various needs
 *
 * Author: Leonardo Giusti, Samuele Campaniello
 *
@@ -12,7 +12,20 @@
 #ifndef TYPES_H
 #define TYPES_H
 
-// 1D functions for analisys
+// Structs for QCD file readings
+typedef struct{
+   long int dn,nn,tmax;
+   double eps;
+} QCD_filehead;
+
+typedef struct {
+    int nt; // sweep index
+    double **Wsl, **Ysl, **Qsl;   
+} QCD_data;
+
+/******************************/
+
+// 1D functions for analysis
 typedef double (*function_1D)(double);
 
 // 1D successions for analysis
@@ -65,6 +78,7 @@ typedef struct
 
 /******************************/
 
+// Complex numbers
 typedef struct
 {
    float re,im;

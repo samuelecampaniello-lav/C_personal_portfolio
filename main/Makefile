@@ -18,21 +18,19 @@ all: rmxeq mkdep mkxeq
 # main programs and required modules 
 
 MAIN = main1
-
 RANDOM = ranlxs ranlxd gauss
-
 START = start utils
+MATH = algebra analysis
+MONEY = money
 
-EXTRAS = money algebra analysis
-
-MODULES = $(RANDOM) $(START) $(EXTRAS)
+MODULES = $(RANDOM) $(START) $(MATH) $(MONEY)
 
 
 # search path for modules
 
 MDIR = ../modules
 
-VPATH = $(MDIR)/random:$(MDIR)/start:$(MDIR)/extras
+VPATH = $(MDIR)/random:$(MDIR)/start:$(MDIR)/math:$(MDIR)/money
 
 
 # additional include directories

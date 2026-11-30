@@ -13,6 +13,8 @@
 #include "analysis.h"
 #include "types.h"
 #include "start.h"
+#include "harmonic_oscillator.h"
+#include "qcd_data_analysis.h"
 
 int main () 
 {
